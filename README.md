@@ -4,9 +4,8 @@ This project is a full-stack Cal.com-inspired scheduling application built for d
 
 ## Live Demo Links
 
-- Frontend: `https://your-frontend-url.example.com`  Update this after deployment.
-- Backend API: `https://your-api-url.example.com/api`  Update this after deployment.
-- Wake-up check: `https://your-api-url.example.com/api/health`  Use this before demos if Render has spun down.
+- Frontend: `cal-clone-jet.vercel.app`  Update this after deployment.
+- Backend API: `https://calclone-xg5s.onrender.com`  Update this after deployment.
 
 ## Tech Stack
 
@@ -162,15 +161,15 @@ Parts of the implementation and project polish were completed with assistance fr
 
 This monorepo is prepared for a fully free deployment setup:
 
-- Database: Supabase PostgreSQL free tier
+- Database: Neon PostgreSQL free tier
 - Backend: Render free web service
 - Frontend: Vercel free tier
 
-### 1. Supabase Setup
+### 1. Neon Setup
 
-1. Go to [supabase.com](https://supabase.com) and create a new project named `calcom-clone`.
+1. Go to [neon.com](https://neon.com) and create a new project named `calcom-clone`.
 2. Save the database password you choose during project creation.
-3. In Supabase, open `Project Settings -> Database`.
+3. In Neon, open `Project Settings -> Database`.
 4. Copy the connection string in URI format using port `5432`.
 5. Set your server `DATABASE_URL` in this format:
 
@@ -179,7 +178,7 @@ postgresql://postgres:[PASSWORD]@[HOST]:5432/postgres
 ```
 
 6. Prisma migrations create the tables, but Prisma does not natively manage the required partial index.
-7. Open the Supabase SQL Editor and run this SQL manually:
+7. Open the Neon SQL Editor and run this SQL manually:
 
 ```sql
 CREATE UNIQUE INDEX IF NOT EXISTS bookings_no_double_book
@@ -210,7 +209,7 @@ node src/index.js
 7. Add these environment variables in the Render dashboard:
 
 - `NODE_ENV=production`
-- `DATABASE_URL=<your Supabase connection string>`
+- `DATABASE_URL=<your Neon connection string>`
 - `PORT=3001`
 - `CLIENT_ORIGIN=https://placeholder.vercel.app`
 - `AUTH_SECRET=<a-long-random-secret>`
@@ -266,7 +265,7 @@ node prisma/seed.js
 
 1. Render free tier spins down after 15 minutes of inactivity, so the first request after idle time can take about 30 seconds.
 2. Demo mitigation: open the backend health endpoint before presenting the app to evaluators.
-3. Supabase free tier can pause after 1 week of inactivity, so keep the project active during the evaluation period.
+3. Neon free tier can pause after 1 week of inactivity, so keep the project active during the evaluation period.
 4. Vercel free tier is sufficient for this project and does not introduce special constraints for the assignment.
 
 Use the helper script in [scripts/wake-server.sh](/C:/Users/mzntu/Downloads/calClone/scripts/wake-server.sh) to warm the backend before demos:
