@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: calcom-clone-api
+    runtime: node
+    buildCommand: npm install && npx prisma generate && npx prisma migrate deploy
+    startCommand: node src/index.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: PORT
+        value: 3001
+      - key: CLIENT_ORIGIN
+        sync: false
+      - key: DEFAULT_USER_ID
+        value: 1
+      - key: RESEND_API_KEY
+        sync: false

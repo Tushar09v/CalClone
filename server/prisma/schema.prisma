@@ -1,0 +1,76 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id            Int            @id @default(autoincrement())
+  name          String         @db.VarChar(100)
+  username      String         @unique @db.VarChar(60)
+  email         String         @unique @db.VarChar(255)
+  passwordHash  String?        @db.VarChar(255)
+  createdAt     DateTime       @default(now())
+  eventTypes    EventType[]
+  availability  Availability[]
+  dateOverrides DateOverride[]
+}
+
+model EventType {
+  id          Int       @id @default(autoincrement())
+  userId      Int
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title       String    @db.VarChar(100)
+  description String?   @db.Text
+  duration    Int
+  slug        String    @db.VarChar(60)
+  bufferTime  Int       @default(0)
+  isActive    Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  bookings    Booking[]
+
+  @@unique([userId, slug])
+}
+
+model Availability {
+  id        Int     @id @default(autoincrement())
+  userId    Int
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  timezone  String  @default("UTC") @db.VarChar(100)
+  day       String  @db.VarChar(10)
+  isEnabled Boolean @default(false)
+  startTime String? @db.VarChar(5)
+  endTime   String? @db.VarChar(5)
+
+  @@unique([userId, day])
+}
+
+model Booking {
+  id             Int       @id @default(autoincrement())
+  eventTypeId    Int
+  eventType      EventType @relation(fields: [eventTypeId], references: [id], onDelete: Restrict)
+  guestName      String    @db.VarChar(100)
+  guestEmail     String    @db.VarChar(255)
+  startTime      DateTime
+  endTime        DateTime
+  status         String    @default("confirmed") @db.VarChar(20)
+  bookingAnswers Json?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+}
+
+model DateOverride {
+  id            Int      @id @default(autoincrement())
+  userId        Int
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date          DateTime @db.Date
+  isUnavailable Boolean  @default(false)
+  startTime     String?  @db.VarChar(5)
+  endTime       String?  @db.VarChar(5)
+
+  @@unique([userId, date])
+}
